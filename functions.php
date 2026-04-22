@@ -46,6 +46,9 @@ function autodealer_scripts() {
     // Main stylesheet
     wp_enqueue_style( 'autodealer-style', get_stylesheet_uri(), array(), '1.0.0' );
 
+    // Demo Content CSS
+    wp_enqueue_style( 'autodealer-demo', get_template_directory_uri() . '/assets/css/demo.css', array('autodealer-style'), '1.0.0' );
+
     // Custom JS
     wp_enqueue_script( 'autodealer-main', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), '1.0.0', true );
 

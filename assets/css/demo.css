@@ -1,0 +1,125 @@
+/* ... append to style.css ... */
+
+/* Hero Section */
+.hero-section {
+    padding: 150px 20px;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-align: center;
+    margin-bottom: -40px; /* Offset to connect with content */
+}
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+.hero-content p {
+    font-size: 20px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+.btn-primary { background-color: #e53935; }
+.btn-secondary { background-color: transparent; border: 2px solid #fff; }
+.btn-secondary:hover { background-color: #fff; color: #333; }
+
+/* Features */
+.features-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 10;
+    margin-top: -60px;
+}
+.feature-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.feature-box i {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: #e53935;
+    margin-bottom: 20px;
+}
+
+/* Page Headers */
+.page-header-banner {
+    padding: 100px 20px;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-align: center;
+    position: relative;
+}
+.page-header-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+}
+.page-header-banner h1 {
+    position: relative;
+    z-index: 1;
+    font-size: 40px;
+    margin: 0;
+}
+
+/* About Us */
+.about-section { margin-top: 60px; margin-bottom: 60px; }
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+@media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+.stat-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.stat-number {
+    font-size: 48px;
+    font-weight: 900;
+    color: #e53935;
+    margin-bottom: 10px;
+}
+.stat-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Contact */
+.contact-section { margin-top: 60px; margin-bottom: 60px; }
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+.contact-card {
+    background: #fff;
+    padding: 40px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}

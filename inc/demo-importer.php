@@ -10,21 +10,123 @@ function autodealer_create_demo_content() {
     }
 
     // 1. Create Pages
+
+    // HTML Strony Głównej
+    $home_html = '
+    <div class="hero-section" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(\'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80\');">
+        <div class="hero-content">
+            <h1>Znajdź swój wymarzony samochód</h1>
+            <p>Najwyższa jakość, sprawdzone pojazdy i atrakcyjne finansowanie. Odwiedź nasz salon i wyjedź nowym autem.</p>
+            <div class="hero-buttons">
+                <a href="#oferta" class="btn btn-primary">Zobacz ofertę</a>
+                <a href="/kontakt" class="btn btn-secondary">Skontaktuj się</a>
+            </div>
+        </div>
+    </div>
+    <div class="features-section container">
+        <div class="feature-box">
+            <i class="dashicons dashicons-shield"></i>
+            <h3>Gwarancja Jakości</h3>
+            <p>Każdy samochód przechodzi rygorystyczny przegląd składający się z 150 punktów kontrolnych.</p>
+        </div>
+        <div class="feature-box">
+            <i class="dashicons dashicons-bank"></i>
+            <h3>Elastyczne Finansowanie</h3>
+            <p>Współpracujemy z największymi bankami, oferując korzystny leasing i kredyty dopasowane do Ciebie.</p>
+        </div>
+        <div class="feature-box">
+            <i class="dashicons dashicons-car"></i>
+            <h3>Jazda Próbna</h3>
+            <p>Umów się na jazdę testową dowolnym pojazdem z naszej oferty bez żadnych zobowiązań.</p>
+        </div>
+    </div>
+    <div id="oferta" class="container" style="margin-top:60px;">
+        <h2 style="text-align:center; font-size: 32px; margin-bottom:40px;">Sprawdź nasze nowości</h2>
+        [samochody_lista]
+    </div>';
+
+    // HTML O nas
+    $about_html = '
+    <div class="page-header-banner" style="background-image: url(\'https://images.unsplash.com/photo-1560179707-f14e90ef3623?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80\');">
+        <h1>O naszej firmie</h1>
+    </div>
+    <div class="container about-section">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Twoje zaufanie to nasz priorytet</h2>
+                <p>Jesteśmy obecni na rynku motoryzacyjnym od ponad dekady. Naszą misją jest dostarczanie najwyższej jakości sprawdzonych samochodów używanych oraz nowych. Z dumą doradzamy naszym klientom w podejmowaniu kluczowych decyzji motoryzacyjnych.</p>
+                <p>W naszym salonie pracują pasjonaci motoryzacji. Znamy się na tym co robimy i chętnie dzielimy się wiedzą, pomagając dopasować samochód idealnie do Twojego stylu życia i potrzeb biznesowych.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Zespół AutoDealer" style="border-radius:8px; box-shadow:0 10px 20px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+        <div class="stats-grid" style="margin-top:60px;">
+            <div class="stat-box">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Lat na rynku</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">Zadowolonych klientów</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">250</div>
+                <div class="stat-label">Aut w ciągłej ofercie</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Wsparcie po sprzedażowe</div>
+            </div>
+        </div>
+    </div>';
+
+    // HTML Kontakt
+    $contact_html = '
+    <div class="page-header-banner" style="background-image: url(\'https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80\');">
+        <h1>Skontaktuj się z nami</h1>
+    </div>
+    <div class="container contact-section">
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="dashicons dashicons-location" style="font-size:40px; width:40px; height:40px; color:#e53935; margin-bottom:15px;"></i>
+                <h3>Odwiedź Nas</h3>
+                <p>ul. Motoryzacyjna 12<br>00-001 Warszawa, Polska</p>
+            </div>
+            <div class="contact-card">
+                <i class="dashicons dashicons-phone" style="font-size:40px; width:40px; height:40px; color:#e53935; margin-bottom:15px;"></i>
+                <h3>Zadzwoń</h3>
+                <p>Salon: +48 111 222 333<br>Serwis: +48 333 222 111</p>
+            </div>
+            <div class="contact-card">
+                <i class="dashicons dashicons-email" style="font-size:40px; width:40px; height:40px; color:#e53935; margin-bottom:15px;"></i>
+                <h3>Napisz</h3>
+                <p>kontakt@autodealer.pl<br>leasing@autodealer.pl</p>
+            </div>
+        </div>
+        <div class="opening-hours" style="margin-top:60px; text-align:center; background:#f8f9fa; padding:40px; border-radius:8px;">
+            <h2>Godziny Otwarcia Salonu</h2>
+            <p style="font-size:18px;">Poniedziałek - Piątek: <strong>09:00 - 18:00</strong><br>
+            Sobota: <strong>09:00 - 14:00</strong><br>
+            Niedziela: <strong>Zamknięte</strong></p>
+        </div>
+    </div>';
+
     $pages = array(
         'Strona Główna' => array(
-            'content' => '<h1>Witamy w AutoDealer</h1><p>Najlepsze samochody w najlepszych cenach.</p>[samochody_lista]',
+            'content' => $home_html,
             'template' => 'page-fullwidth.php'
         ),
         'O nas' => array(
-            'content' => '<h2>O naszej firmie</h2><p>Jesteśmy wiodącym dealerem samochodowym na rynku z wieloletnim doświadczeniem. Zapewniamy najwyższą jakość obsługi oraz szeroki wybór pojazdów dopasowanych do potrzeb każdego klienta.</p>',
-            'template' => ''
+            'content' => $about_html,
+            'template' => 'page-fullwidth.php'
         ),
         'Kontakt' => array(
-            'content' => '<h2>Skontaktuj się z nami</h2><p>Masz pytania? Chętnie na nie odpowiemy!</p><ul><li>Telefon: +48 123 456 789</li><li>Email: kontakt@autodealer.pl</li><li>Adres: ul. Przykładowa 12, 00-001 Warszawa</li></ul>',
-            'template' => ''
+            'content' => $contact_html,
+            'template' => 'page-fullwidth.php'
         ),
         'Porównywarka' => array(
-            'content' => '[porownywarka_samochodow]',
+            'content' => '<div class="page-header-banner" style="background-image: url(\'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80\');"><h1>Porównaj Samochody</h1></div><div class="container" style="margin-top:40px;">[porownywarka_samochodow]</div>',
             'template' => 'page-fullwidth.php'
         )
     );
