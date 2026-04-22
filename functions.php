@@ -67,3 +67,6 @@ require_once get_template_directory() . '/inc/leasing-calculator.php';
 
 // Include Car Comparison
 require_once get_template_directory() . '/inc/car-comparison.php';
+
+// Include Demo Importer
+require_once get_template_directory() . '/inc/demo-importer.php';
